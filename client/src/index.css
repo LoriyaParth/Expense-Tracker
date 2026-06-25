@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-dark: #070708;
+  --color-luxury-card: #141416;
+  --color-luxury-accent: #d4af37;
+  --color-luxury-accentLight: #f3e5ab;
+  --color-luxury-gold: #d4af37;
+  --color-luxury-goldLight: #f3e5ab;
+  --color-luxury-emerald: #059669;
+  --color-luxury-rose: #be123c;
+
+  --shadow-clay-card: 8px 8px 24px rgba(0, 0, 0, 0.6), inset -8px -8px 16px rgba(0, 0, 0, 0.4), inset 8px 8px 16px rgba(255, 255, 255, 0.05);
+  --shadow-clay-card-light: 8px 8px 24px rgba(0, 0, 0, 0.08), inset -8px -8px 16px rgba(0, 0, 0, 0.06), inset 8px 8px 16px rgba(255, 255, 255, 0.8);
+  --shadow-clay-btn: 4px 4px 12px rgba(0, 0, 0, 0.4), inset -4px -4px 8px rgba(0, 0, 0, 0.3), inset 4px 4px 8px rgba(255, 255, 255, 0.1);
+  --shadow-clay-btn-hover: 2px 2px 6px rgba(0, 0, 0, 0.4), inset -2px -2px 4px rgba(0, 0, 0, 0.3), inset 2px 2px 4px rgba(255, 255, 255, 0.1);
+  --shadow-clay-input: inset 3px 3px 6px rgba(0, 0, 0, 0.6), inset -3px -3px 6px rgba(255, 255, 255, 0.02), 1px 1px 2px rgba(255, 255, 255, 0.02);
+}
+
+@layer base {
+  body {
+    @apply bg-luxury-dark text-slate-100 font-sans min-h-screen antialiased;
+    background-image: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(5, 150, 105, 0.03) 0%, transparent 40%);
+  }
+}
+
+/* Claymorphism helper classes for fine details */
+.clay-card-gradient {
+  background: rgba(20, 20, 22, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.clay-button-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #aa8410 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.clay-button-gold:hover {
+  background: linear-gradient(135deg, #c5a028 0%, #997500 100%);
+}
+
+.clay-button-rose {
+  background: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.clay-button-emerald {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Smooth scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070708;
+}
+::-webkit-scrollbar-thumb {
+  background: #141416;
+  border-radius: 9999px;
+  border: 2px solid #070708;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Printable styles for receipt */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .fixed, .fixed * {
+    visibility: visible;
+  }
+  .fixed {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    background: white !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
